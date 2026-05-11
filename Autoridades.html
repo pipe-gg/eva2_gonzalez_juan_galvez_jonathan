@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autoridades - Municipalidad de Cholchol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --terracota: #b35c3f;
+      --ocre: #d4a25a;
+      --verde: #5b6b48;
+      --crema: #f8eee2;
+      --cafe: #4a2f20;
+      --claro: #f9f1e8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lora', serif; background: var(--claro); color: var(--cafe); overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
+      padding: 0 2rem;
+      background: rgba(26,18,8,0.97);
+      border-bottom: 2px solid var(--ocre);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav-logo {
+      position: absolute;
+      left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+    }
+    .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--crema); font-size: 1.1rem; font-weight: 700; line-height: 1.1; }
+    .nav-logo-sub { font-family: 'DM Mono', monospace; color: var(--ocre); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--crema); text-decoration: none; font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ocre); border-bottom-color: var(--ocre); }
+    .hamburger {
+      position: absolute;
+      right: 2rem;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: var(--crema); display: block; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(26,18,8,0.98); border-bottom: 2px solid var(--ocre);
+      padding: 1.5rem 2rem; z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: var(--crema); text-decoration: none;
+      font-family: 'DM Mono', monospace; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.75rem 0; border-bottom: 1px solid rgba(212,162,90,0.2);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--ocre); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--terracota);
+      color: var(--crema);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--ocre);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(181,69,27,0.4);
+    }
+
+    /* PAGE HERO */
+    .page-hero {
+      padding-top: 100px;
+      background: linear-gradient(160deg, #4a2f20 0%, #7a4e31 50%, #5b6b48 100%);
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 5rem;
+    }
+    .page-hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px);
+    }
+    .kultrung-deco {
+      position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+      width: 380px; height: 380px; opacity: 0.06;
+      animation: spin 40s linear infinite;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    .page-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ocre);
+      border: 1px solid rgba(212,162,90,0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.2rem;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      color: var(--crema);
+      letter-spacing: -0.02em;
+    }
+    .page-title span { color: var(--ocre); }
+
+    /* GEO DIVIDER */
+    .geo-divider {
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracota) 0px, var(--terracota) 20px,
+        var(--ocre) 20px, var(--ocre) 40px,
+        var(--verde) 40px, var(--verde) 60px,
+        var(--cafe) 60px, var(--cafe) 80px
+      );
+    }
+
+    /* SECTION */
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terracota);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cafe);
+      line-height: 1.1;
+    }
+
+    /* ALCALDE CARD */
+    .alcalde-card {
+      background: linear-gradient(135deg, #7a4e31, #5b6b48);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      padding: 3rem;
+    }
+    .alcalde-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px);
+    }
+    .alcalde-avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--ocre);
+      background: linear-gradient(135deg, rgba(212,162,90,0.3), rgba(181,69,27,0.3));
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .alcalde-avatar svg { width: 70px; height: 70px; stroke: rgba(245,239,230,0.5); fill: none; }
+
+    /* CONCEJAL CARD */
+    .concejal-card {
+      background: white;
+      border-radius: 4px;
+      padding: 2rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.35s ease;
+      box-shadow: 0 2px 12px rgba(61,28,8,0.06);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .concejal-card:hover {
+      border-bottom-color: var(--terracota);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(61,28,8,0.12);
+    }
+    .concejal-avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracota), var(--ocre));
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .concejal-avatar svg { width: 44px; height: 44px; stroke: white; fill: none; }
+    .concejal-avatar .number-badge {
+      position: absolute; top: -4px; right: -4px;
+      width: 22px; height: 22px;
+      background: var(--cafe);
+      border-radius: 50%;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--ocre);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* DIRECTIVOS TABLE */
+    .directivos-table {
+      background: white;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(61,28,8,0.06);
+    }
+    .directivos-table table { width: 100%; border-collapse: collapse; }
+    .directivos-table thead { background: var(--cafe); }
+    .directivos-table thead th {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ocre);
+      padding: 1rem 1.5rem;
+      text-align: left;
+    }
+    .directivos-table tbody tr {
+      border-bottom: 1px solid rgba(61,28,8,0.06);
+      transition: background 0.2s;
+    }
+    .directivos-table tbody tr:hover { background: rgba(212,162,90,0.05); }
+    .directivos-table tbody td {
+      padding: 1rem 1.5rem;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      color: var(--cafe);
+    }
+    .directivos-table tbody td:first-child {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--terracota);
+      letter-spacing: 0.05em;
+    }
+    .cargo-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      background: rgba(181,69,27,0.1);
+      color: var(--terracota);
+    }
+
+    /* FOOTER */
+    footer { background: var(--cafe); color: rgba(245,239,230,0.7); padding: 3rem 0 1.5rem; }
+    .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--crema); }
+    .footer-link {
+      font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em;
+      color: rgba(245,239,230,0.55); text-decoration: none; display: block; padding: 0.3rem 0; transition: color 0.3s;
+    }
+    .footer-link:hover { color: var(--ocre); }
+    .footer-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ocre); margin-bottom: 1rem; }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--crema); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    .mobile-menu { display: none; flex-direction: column; background: rgba(61,28,8,0.98); padding: 1rem 0; gap: 0.2rem; }
+    .mobile-menu.open { display: flex; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .alcalde-card .flex { flex-direction: column; }
+      .kultrung-deco { width: 200px; height: 200px; opacity: 0.04; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" stroke="#C8973A" stroke-width="1.5"/>
+      <circle cx="21" cy="21" r="14" stroke="#C8973A" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <line x1="21" y1="1" x2="21" y2="41" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="1" y1="21" x2="41" y2="21" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="5.5" y1="5.5" x2="36.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <line x1="36.5" y1="5.5" x2="5.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <circle cx="21" cy="21" r="4" fill="#A0522D"/>
+      <circle cx="21" cy="7" r="2" fill="#C8973A"/>
+      <circle cx="21" cy="35" r="2" fill="#C8973A"/>
+      <circle cx="7" cy="21" r="2" fill="#C8973A"/>
+      <circle cx="35" cy="21" r="2" fill="#C8973A"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Municipalidad</div>
+      <div class="nav-logo-sub">de Cholchol</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="autoridades.html" class="active">Autoridades</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Inicio</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="autoridades.html" class="active">Autoridades</a>
+  <a href="contacto.html">Contacto</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-pattern"></div>
+  <svg class="kultrung-deco" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#c8892a" stroke-width="2" fill="none"/>
+    <circle cx="200" cy="200" r="140" stroke="#c8892a" stroke-width="1.5" fill="none"/>
+    <circle cx="200" cy="200" r="80" stroke="#c8892a" stroke-width="1.5" fill="none"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#c8892a" stroke-width="1.5"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#c8892a" stroke-width="1.5"/>
+    <line x1="66" y1="66" x2="334" y2="334" stroke="#c8892a" stroke-width="1"/>
+    <line x1="334" y1="66" x2="66" y2="334" stroke="#c8892a" stroke-width="1"/>
+    <polygon points="200,60 220,90 200,80 180,90" fill="#c8892a" opacity="0.6"/>
+    <polygon points="200,340 220,310 200,320 180,310" fill="#c8892a" opacity="0.6"/>
+    <polygon points="60,200 90,180 80,200 90,220" fill="#c8892a" opacity="0.6"/>
+    <polygon points="340,200 310,180 320,200 310,220" fill="#c8892a" opacity="0.6"/>
+  </svg>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="page-badge">Gobierno Municipal</div>
+    <h1 class="page-title">
+      Nuestras<br/>
+      <span>Autoridades</span>
+    </h1>
+    <p style="font-family:'Lora',serif;font-style:italic;color:rgba(245,239,230,0.65);font-size:1rem;margin-top:1.2rem;max-width:500px;line-height:1.7;">
+      Conoce al equipo de personas comprometidas con el desarrollo de la comuna de Cholchol y su identidad Mapuche.
+    </p>
+  </div>
+</section>
+
+<div class="geo-divider"></div>
+
+<!-- ALCALDE -->
+<section style="background:var(--claro);padding:6rem 0;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="section-tag mb-3">Maxima Autoridad</div>
+      <h2 class="section-title">Alcalde <em>Municipal</em></h2>
+    </div>
+
+    <div class="alcalde-card" data-aos="fade-up">
+      <div class="flex items-center gap-10 relative z-10 flex-wrap">
+        <div class="alcalde-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div style="flex:1;min-width:260px;">
+          <div style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--ocre);margin-bottom:0.5rem;">
+            Alcalde de Cholchol
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--crema);line-height:1.1;margin-bottom:0.8rem;">
+            Juan Carlos Reinao Huenchual
+          </h3>
+          <p style="font-family:'Lora',serif;font-size:0.95rem;color:rgba(245,239,230,0.7);line-height:1.8;max-width:560px;">
+            Lider comprometido con el desarrollo integral de la comuna de Cholchol, promoviendo la identidad cultural Mapuche y el bienestar de todos los habitantes del territorio.
+          </p>
+          <div class="flex flex-wrap gap-6 mt-6">
+            <div style="border-left:2px solid var(--ocre);padding-left:1rem;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ocre);">2021</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:rgba(245,239,230,0.45);text-transform:uppercase;">En ejercicio desde</div>
+            </div>
+            <div style="border-left:2px solid var(--ocre);padding-left:1rem;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ocre);">Mapuche</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:rgba(245,239,230,0.45);text-transform:uppercase;">Identidad</div>
+            </div>
+            <div style="border-left:2px solid var(--ocre);padding-left:1rem;">
+              <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--ocre);">Cholchol</div>
+              <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;color:rgba(245,239,230,0.45);text-transform:uppercase;">Distrito</div>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-6 flex-wrap">
+            <a href="contacto.html" class="btn-primary" style="padding:0.7rem 1.5rem;font-size:0.7rem;">Contactar Alcaldia</a>
+            <a href="#concejales" style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--ocre);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;align-self:center;">Ver Concejales &darr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEJALES -->
+<section id="concejales" style="background:white;padding:6rem 0;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="section-tag mb-3">Concejo Municipal</div>
+      <h2 class="section-title">Concejales <em>Electos</em></h2>
+      <p style="font-family:'Lora',serif;font-style:italic;color:rgba(61,28,8,0.6);margin-top:0.8rem;font-size:1rem;">
+        Representantes de la ciudadania de Cholchol, periodo 2021-2025
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Concejal 1 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">01</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Maria Elena Paillao</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Salud y Educacion</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal1@cholchol.cl</div>
+      </div>
+      <!-- Concejal 2 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">02</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Pedro Huenuman Llanqui</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Obras y Urbanismo</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal2@cholchol.cl</div>
+      </div>
+      <!-- Concejal 3 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">03</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Rosa Antipan Colipi</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Medioambiente</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal3@cholchol.cl</div>
+      </div>
+      <!-- Concejal 4 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="240">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">04</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Luis Nahuelqueo Aillan</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Desarrollo Economico</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal4@cholchol.cl</div>
+      </div>
+      <!-- Concejal 5 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="320">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">05</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Carmen Painefilo Rivas</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Cultura e Interculturalidad</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal5@cholchol.cl</div>
+      </div>
+      <!-- Concejal 6 -->
+      <div class="concejal-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="concejal-avatar">
+          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <div class="number-badge">06</div>
+        </div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracota);margin-bottom:0.4rem;">Concejal</div>
+        <h4 style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;color:var(--cafe);margin-bottom:0.4rem;">Jorge Millaquen Barra</h4>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;color:rgba(61,28,8,0.6);line-height:1.6;margin-bottom:1rem;">Comision de Seguridad Vecinal</p>
+        <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:rgba(61,28,8,0.4);letter-spacing:0.05em;">concejal6@cholchol.cl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="geo-divider"></div>
+
+<!-- DIRECTIVOS -->
+<section style="background:var(--claro);padding:6rem 0;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="section-tag mb-3">Administracion</div>
+      <h2 class="section-title">Directivos <em>Municipales</em></h2>
+      <p style="font-family:'Lora',serif;font-style:italic;color:rgba(61,28,8,0.6);margin-top:0.8rem;font-size:1rem;">
+        Equipo de funcionarios que lideran las principales unidades del municipio
+      </p>
+    </div>
+
+    <div class="directivos-table" data-aos="fade-up">
+      <table>
+        <thead>
+          <tr>
+            <th>Unidad</th>
+            <th>Nombre</th>
+            <th>Cargo</th>
+            <th>Contacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Secretaria Municipal</td>
+            <td>Ana Riquelme Torres</td>
+            <td><span class="cargo-badge">Secretaria Municipal</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">secretaria@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>Administracion</td>
+            <td>Carlos Sepulveda Mora</td>
+            <td><span class="cargo-badge">Administrador Municipal</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">administracion@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>DIDECO</td>
+            <td>Veronica Manquilef Lepin</td>
+            <td><span class="cargo-badge">Directora DIDECO</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">dideco@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>Obras Municipales</td>
+            <td>Rodrigo Pino Carrasco</td>
+            <td><span class="cargo-badge">Director de Obras</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">dom@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>Finanzas</td>
+            <td>Patricia Vallejos Urrea</td>
+            <td><span class="cargo-badge">Directora de Finanzas</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">finanzas@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>Juridico</td>
+            <td>Felipe Navarrete Solis</td>
+            <td><span class="cargo-badge">Asesor Juridico</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">juridico@cholchol.cl</td>
+          </tr>
+          <tr>
+            <td>SECPLA</td>
+            <td>Daniela Cares Muñoz</td>
+            <td><span class="cargo-badge">Directora SECPLA</span></td>
+            <td style="font-family:'DM Mono',monospace;font-size:0.72rem;color:rgba(61,28,8,0.55);">secpla@cholchol.cl</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b" style="border-color:rgba(245,239,230,0.1);">
+      <div>
+        <div class="footer-logo">Cholchol</div>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;margin-top:0.8rem;line-height:1.7;color:rgba(245,239,230,0.5);">
+          Municipalidad de Cholchol. Region de La Araucania, Chile.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Navegacion</div>
+        <a href="index.html" class="footer-link">Inicio</a>
+        <a href="servicios.html" class="footer-link">Servicios</a>
+        <a href="noticias.html" class="footer-link">Noticias</a>
+        <a href="autoridades.html" class="footer-link">Autoridades</a>
+        <a href="contacto.html" class="footer-link">Contacto</a>
+      </div>
+      <div>
+        <div class="footer-title">Servicios Rapidos</div>
+        <a href="servicios.html" class="footer-link">Patentes</a>
+        <a href="servicios.html" class="footer-link">Permisos</a>
+        <a href="servicios.html" class="footer-link">Subsidios</a>
+        <a href="servicios.html" class="footer-link">Certificados</a>
+      </div>
+      <div>
+        <div class="footer-title">Contacto</div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:rgba(245,239,230,0.5);line-height:2;">
+          Pedro de Valdivia 285<br/>
+          Cholchol, Araucania<br/>
+          +56 45 2 000000<br/>
+          muni@cholchol.cl
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center justify-between pt-6 flex-wrap gap-4">
+      <p style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:rgba(245,239,230,0.3);">
+        (c) 2025 Municipalidad de Cholchol. Todos los derechos reservados.
+      </p>
+      <p style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:rgba(245,239,230,0.3);">
+        Transparencia | Privacidad | Accesibilidad
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, easing: 'ease-out', once: true, offset: 80 });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+</script>
+</body>
+</html>

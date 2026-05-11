@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Municipalidad de Cholchol - Inicio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --terracota: #b35c3f;
+      --ocre: #d4a25a;
+      --verde: #5b6b48;
+      --crema: #f8eee2;
+      --cafe: #4a2f20;
+      --claro: #f9f1e8;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lora', serif; background: var(--claro); color: var(--cafe); overflow-x: hidden; }
+    html { scroll-behavior: smooth; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
+      padding: 0 2rem;
+      background: rgba(26,18,8,0.97);
+      border-bottom: 2px solid var(--ocre);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav-logo {
+      position: absolute;
+      left: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+    }
+    .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--crema); font-size: 1.1rem; font-weight: 700; line-height: 1.1; }
+    .nav-logo-sub { font-family: 'DM Mono', monospace; color: var(--ocre); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--crema); text-decoration: none; font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ocre); border-bottom-color: var(--ocre); }
+    .hamburger {
+      position: absolute;
+      right: 2rem;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: var(--crema); display: block; transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(26,18,8,0.98); border-bottom: 2px solid var(--ocre);
+      padding: 1.5rem 2rem; z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: var(--crema); text-decoration: none;
+      font-family: 'DM Mono', monospace; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.75rem 0; border-bottom: 1px solid rgba(212,162,90,0.2);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--ocre); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(160deg, #4a2f20 0%, #7a4e31 40%, #5b6b48 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 120px;
+    }
+    .hero-bg-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(212,162,90,0.04) 0px, rgba(212,162,90,0.04) 1px, transparent 1px, transparent 20px);
+    }
+    .kultrung {
+      position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+      width: 520px; height: 520px; opacity: 0.08;
+      animation: spin 40s linear infinite;
+    }
+    @keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ocre);
+      border: 1px solid rgba(212,162,90,0.4);
+      padding: 0.35rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--crema);
+      letter-spacing: -0.02em;
+    }
+    .hero-title span { color: var(--ocre); display: block; }
+    .hero-subtitle {
+      font-family: 'Lora', serif;
+      font-style: italic;
+      color: rgba(245,239,230,0.65);
+      font-size: 1.1rem;
+      margin-top: 1.5rem;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--terracota);
+      color: var(--crema);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--ocre);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(181,69,27,0.4);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid rgba(245,239,230,0.4);
+      color: var(--crema);
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      border-color: var(--ocre);
+      color: var(--ocre);
+    }
+
+    /* STATS */
+    .stat-card {
+      border-top: 2px solid var(--ocre);
+      padding-top: 1.2rem;
+    }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--ocre);
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,239,230,0.55);
+      margin-top: 0.3rem;
+    }
+
+    /* SECTION */
+    .section-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--terracota);
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--cafe);
+      line-height: 1.1;
+    }
+
+    /* CARDS */
+    .service-card {
+      background: white;
+      border-radius: 4px;
+      padding: 2rem;
+      border-bottom: 3px solid transparent;
+      transition: all 0.35s ease;
+      box-shadow: 0 2px 12px rgba(61,28,8,0.06);
+    }
+    .service-card:hover {
+      border-bottom-color: var(--terracota);
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(61,28,8,0.12);
+    }
+    .service-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--terracota), var(--ocre));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .service-icon svg { width: 24px; height: 24px; stroke: white; fill: none; }
+
+    /* NEWS */
+    .news-featured {
+      background: linear-gradient(160deg, #7a4e31, #5b6b48);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      min-height: 420px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 2.5rem;
+    }
+    .news-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--terracota);
+      color: white;
+      padding: 0.2rem 0.6rem;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 0.8rem;
+    }
+    .news-card {
+      background: white;
+      border-radius: 4px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 12px rgba(61,28,8,0.06);
+      border-left: 3px solid transparent;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .news-card:hover { border-left-color: var(--terracota); transform: translateX(4px); }
+
+    /* SCROLL INDICATOR */
+    .scroll-line {
+      position: absolute;
+      bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-line span {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,239,230,0.4);
+    }
+    .scroll-line div {
+      width: 1px; height: 60px;
+      background: linear-gradient(to bottom, rgba(212,162,90,0.6), transparent);
+      animation: scrollDown 2s ease-in-out infinite;
+    }
+    @keyframes scrollDown {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--crema); transition: all 0.3s; display: block; }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: rgba(61,28,8,0.98);
+      padding: 1rem 0; gap: 0.2rem;
+    }
+    .mobile-menu.open { display: flex; }
+
+    /* FOOTER */
+    footer {
+      background: var(--cafe);
+      color: rgba(245,239,230,0.7);
+      padding: 3rem 0 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--crema);
+    }
+    .footer-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(245,239,230,0.55);
+      text-decoration: none;
+      display: block;
+      padding: 0.3rem 0;
+      transition: color 0.3s;
+    }
+    .footer-link:hover { color: var(--ocre); }
+    .footer-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ocre);
+      margin-bottom: 1rem;
+    }
+
+    /* GEOMETRIC DIVIDER */
+    .geo-divider {
+      height: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--terracota) 0px, var(--terracota) 20px,
+        var(--ocre) 20px, var(--ocre) 40px,
+        var(--verde) 40px, var(--verde) 60px,
+        var(--cafe) 60px, var(--cafe) 80px
+      );
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .kultrung { width: 280px; height: 280px; right: -60px; opacity: 0.05; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" stroke="#C8973A" stroke-width="1.5"/>
+      <circle cx="21" cy="21" r="14" stroke="#C8973A" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <line x1="21" y1="1" x2="21" y2="41" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="1" y1="21" x2="41" y2="21" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="5.5" y1="5.5" x2="36.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <line x1="36.5" y1="5.5" x2="5.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <circle cx="21" cy="21" r="4" fill="#A0522D"/>
+      <circle cx="21" cy="7" r="2" fill="#C8973A"/>
+      <circle cx="21" cy="35" r="2" fill="#C8973A"/>
+      <circle cx="7" cy="21" r="2" fill="#C8973A"/>
+      <circle cx="35" cy="21" r="2" fill="#C8973A"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Municipalidad</div>
+      <div class="nav-logo-sub">de Cholchol</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="noticias.html">Noticias</a></li>
+    <li><a href="autoridades.html">Autoridades</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="active">Inicio</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="noticias.html">Noticias</a>
+  <a href="autoridades.html">Autoridades</a>
+  <a href="contacto.html">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <!-- Kultrung decorativo SVG -->
+  <svg class="kultrung" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#c8892a" stroke-width="2" fill="none"/>
+    <circle cx="200" cy="200" r="140" stroke="#c8892a" stroke-width="1.5" fill="none"/>
+    <circle cx="200" cy="200" r="80" stroke="#c8892a" stroke-width="1.5" fill="none"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#c8892a" stroke-width="1.5"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#c8892a" stroke-width="1.5"/>
+    <line x1="66" y1="66" x2="334" y2="334" stroke="#c8892a" stroke-width="1"/>
+    <line x1="334" y1="66" x2="66" y2="334" stroke="#c8892a" stroke-width="1"/>
+    <polygon points="200,60 220,90 200,80 180,90" fill="#c8892a" opacity="0.6"/>
+    <polygon points="200,340 220,310 200,320 180,310" fill="#c8892a" opacity="0.6"/>
+    <polygon points="60,200 90,180 80,200 90,220" fill="#c8892a" opacity="0.6"/>
+    <polygon points="340,200 310,180 320,200 310,220" fill="#c8892a" opacity="0.6"/>
+  </svg>
+
+  <div class="max-w-7xl mx-auto px-6 py-32 relative z-10 w-full">
+    <div class="max-w-2xl">
+      <div class="hero-badge">Region de La Araucania / Chile</div>
+      <h1 class="hero-title">
+        Municipalidad
+        <span>de Cholchol</span>
+      </h1>
+      <p class="hero-subtitle">
+        Territorio de identidad Mapuche, orgullo de La Araucania.
+        Trabajando juntos por el desarrollo integral de nuestra comunidad.
+      </p>
+      <div class="flex flex-wrap gap-4 mt-8">
+        <a href="servicios.html" class="btn-primary">Ver Servicios</a>
+        <a href="contacto.html" class="btn-outline">Contactar</a>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-6 mt-16 max-w-lg">
+        <div class="stat-card" data-count="25000" data-suffix="+" id="stat1">
+          <div class="stat-number" id="sn1">0</div>
+          <div class="stat-label">Habitantes</div>
+        </div>
+        <div class="stat-card" data-count="18" id="stat2">
+          <div class="stat-number" id="sn2">0</div>
+          <div class="stat-label">Servicios</div>
+        </div>
+        <div class="stat-card" data-count="1920" id="stat3">
+          <div class="stat-number" id="sn3">0</div>
+          <div class="stat-label">Fundacion</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-line">
+    <span>Scroll</span>
+    <div></div>
+  </div>
+</section>
+
+<!-- GEO DIVIDER -->
+<div class="geo-divider"></div>
+
+<!-- SERVICIOS PREVIEW -->
+<section style="background:var(--claro);padding:6rem 0;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14" data-aos="fade-up">
+      <div class="section-tag mb-3">Lo que ofrecemos</div>
+      <h2 class="section-title">Servicios <em>Municipales</em></h2>
+      <p style="font-family:'Lora',serif;font-style:italic;color:rgba(61,28,8,0.6);margin-top:0.8rem;font-size:1rem;">
+        Accede a todos los servicios desde un solo lugar
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Card 1 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--cafe);margin-bottom:0.5rem;">Patentes Municipales</h3>
+        <p style="font-family:'Lora',serif;font-size:0.9rem;color:rgba(61,28,8,0.65);line-height:1.7;">Tramitacion y renovacion de patentes comerciales e industriales.</p>
+        <a href="servicios.html" style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--terracota);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;">Ver mas &rarr;</a>
+      </div>
+      <!-- Card 2 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--cafe);margin-bottom:0.5rem;">Registro Civil</h3>
+        <p style="font-family:'Lora',serif;font-size:0.9rem;color:rgba(61,28,8,0.65);line-height:1.7;">Certificados, nacimientos, matrimonios y defunciones.</p>
+        <a href="servicios.html" style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--terracota);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;">Ver mas &rarr;</a>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--cafe);margin-bottom:0.5rem;">Obras y Permisos</h3>
+        <p style="font-family:'Lora',serif;font-size:0.9rem;color:rgba(61,28,8,0.65);line-height:1.7;">Permisos de construccion, subdivisiones y certificados de dominio.</p>
+        <a href="servicios.html" style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--terracota);text-decoration:none;display:inline-flex;align-items:center;gap:0.4rem;margin-top:1rem;">Ver mas &rarr;</a>
+      </div>
+    </div>
+
+    <div class="text-center mt-10" data-aos="fade-up">
+      <a href="servicios.html" class="btn-primary">Ver todos los servicios</a>
+    </div>
+  </div>
+</section>
+
+<!-- NOTICIAS PREVIEW -->
+<section style="background:white;padding:6rem 0;">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex items-end justify-between mb-12 flex-wrap gap-4" data-aos="fade-up">
+      <div>
+        <div class="section-tag mb-3">Ultimas noticias</div>
+        <h2 class="section-title">Actualidad <em>Municipal</em></h2>
+      </div>
+      <a href="noticias.html" class="btn-primary">Ver todo</a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="news-featured" data-aos="fade-right">
+        <div class="news-tag">Destacado</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--crema);line-height:1.2;margin-bottom:0.8rem;">
+          Plan de Desarrollo Territorial Mapuche 2025-2030
+        </h3>
+        <p style="font-family:'Lora',serif;font-size:0.9rem;color:rgba(245,239,230,0.7);line-height:1.7;margin-bottom:1.2rem;">
+          La municipalidad presenta su plan estrategico de desarrollo con enfoque intercultural.
+        </p>
+        <div style="display:flex;align-items:center;gap:1rem;">
+          <span style="font-family:'DM Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;color:rgba(245,239,230,0.45);">15 Abril, 2025</span>
+          <a href="noticias.html" style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--ocre);text-decoration:none;">Leer mas &rarr;</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4">
+        <div class="news-card" data-aos="fade-left" data-aos-delay="0">
+          <div class="news-tag" style="background:var(--verde);">Cultura</div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--cafe);margin:0.5rem 0;">Festival Nguillatun 2025 en Cholchol</h4>
+          <span style="font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(61,28,8,0.45);letter-spacing:0.08em;">10 Abril, 2025</span>
+        </div>
+        <div class="news-card" data-aos="fade-left" data-aos-delay="80">
+          <div class="news-tag" style="background:var(--ocre);">Salud</div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--cafe);margin:0.5rem 0;">Nuevo centro de salud familiar abre sus puertas</h4>
+          <span style="font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(61,28,8,0.45);letter-spacing:0.08em;">3 Abril, 2025</span>
+        </div>
+        <div class="news-card" data-aos="fade-left" data-aos-delay="160">
+          <div class="news-tag">Obras</div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--cafe);margin:0.5rem 0;">Pavimentacion de caminos rurales concluida</h4>
+          <span style="font-family:'DM Mono',monospace;font-size:0.62rem;color:rgba(61,28,8,0.45);letter-spacing:0.08em;">28 Marzo, 2025</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEO DIVIDER -->
+<div class="geo-divider"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b" style="border-color:rgba(245,239,230,0.1);">
+      <div>
+        <div class="footer-logo">Cholchol</div>
+        <p style="font-family:'Lora',serif;font-size:0.85rem;margin-top:0.8rem;line-height:1.7;color:rgba(245,239,230,0.5);">
+          Municipalidad de Cholchol. Region de La Araucania, Chile.
+        </p>
+      </div>
+      <div>
+        <div class="footer-title">Navegacion</div>
+        <a href="index.html" class="footer-link">Inicio</a>
+        <a href="servicios.html" class="footer-link">Servicios</a>
+        <a href="noticias.html" class="footer-link">Noticias</a>
+        <a href="autoridades.html" class="footer-link">Autoridades</a>
+        <a href="contacto.html" class="footer-link">Contacto</a>
+      </div>
+      <div>
+        <div class="footer-title">Servicios Rapidos</div>
+        <a href="servicios.html" class="footer-link">Patentes</a>
+        <a href="servicios.html" class="footer-link">Permisos</a>
+        <a href="servicios.html" class="footer-link">Subsidios</a>
+        <a href="servicios.html" class="footer-link">Certificados</a>
+      </div>
+      <div>
+        <div class="footer-title">Contacto</div>
+        <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:rgba(245,239,230,0.5);line-height:2;">
+          Pedro de Valdivia 285<br/>
+          Cholchol, Araucania<br/>
+          +56 45 2 000000<br/>
+          muni@cholchol.cl
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center justify-between pt-6 flex-wrap gap-4">
+      <p style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:rgba(245,239,230,0.3);">
+        (c) 2025 Municipalidad de Cholchol. Todos los derechos reservados.
+      </p>
+      <p style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;color:rgba(245,239,230,0.3);">
+        Transparencia | Privacidad | Accesibilidad
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal fade" id="serviceModal" tabindex="-1" aria-labelledby="serviceModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="serviceModalLabel">Servicio</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <h4 id="modalTitle" class="mb-3"></h4>
+        <p id="modalDescription"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, easing: 'ease-out', once: true, offset: 80 });
+
+  // Hamburger
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  // Counters
+  function animateCounter(el, target, suffix) {
+    let current = 0;
+    const step = target / 80;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString('es-CL') + (suffix || '');
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  }
+  let counted = false;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !counted) {
+        counted = true;
+        animateCounter(document.getElementById('sn1'), 25000, '+');
+        animateCounter(document.getElementById('sn2'), 18, '');
+        animateCounter(document.getElementById('sn3'), 1920, '');
+      }
+    });
+  });
+  observer.observe(document.getElementById('stat1'));
+</script>
+
+<script src="script.js"></script>
+
+<script>
+// Modal functionality for service cards
+document.addEventListener('DOMContentLoaded', () => {
+  const serviceCards = document.querySelectorAll('.service-card');
+
+  serviceCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Prevent modal if clicking on the link
+      if (e.target.tagName === 'A' || e.target.closest('a')) {
+        return;
+      }
+
+      const title = card.querySelector('h3').textContent;
+      const description = card.querySelector('p').textContent;
+
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalDescription').textContent = description;
+
+      const modal = new bootstrap.Modal(document.getElementById('serviceModal'));
+      modal.show();
+    });
+  });
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

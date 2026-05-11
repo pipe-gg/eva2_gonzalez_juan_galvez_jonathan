@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Noticias - Municipalidad de Cholchol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono&display=swap" rel="stylesheet"/>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --terracota: #b35c3f;
+      --ocre: #d4a25a;
+      --verde: #5b6b48;
+      --crema: #f8eee2;
+      --oscuro: #3a2a20;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Lora', serif; background: var(--crema); color: var(--oscuro); }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 68px;
+      padding: 0 2rem;
+      background: rgba(26,18,8,0.97);
+      border-bottom: 2px solid var(--ocre);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.18);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav-links {
+      gap: 1.5rem;
+      display: flex;
+    }
+    .nav-logo {
+      position: absolute;
+      left: 2rem;
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+    }
+    .nav-logo-text { font-family: 'Playfair Display', serif; color: var(--crema); font-size: 1.1rem; font-weight: 700; line-height: 1.1; }
+    .nav-logo-sub { font-family: 'DM Mono', monospace; color: var(--ocre); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--crema); text-decoration: none; font-family: 'DM Mono', monospace;
+      font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 0; border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ocre); border-bottom-color: var(--ocre); }
+    .hamburger {
+      position: absolute;
+      right: 2rem;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span { width: 24px; height: 2px; background: var(--crema); display: block; transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 68px; left: 0; right: 0;
+      background: rgba(26,18,8,0.98); border-bottom: 2px solid var(--ocre);
+      padding: 1.5rem 2rem; z-index: 999;
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; color: var(--crema); text-decoration: none;
+      font-family: 'DM Mono', monospace; font-size: 0.85rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.75rem 0; border-bottom: 1px solid rgba(212,162,90,0.2);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--ocre); }
+
+    /* HERO */
+    .hero-noticias {
+      margin-top: 68px;
+      background: linear-gradient(135deg, #3a2a20 0%, #7a4e31 50%, #d4a25a 100%);
+      padding: 4rem 2rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .hero-noticias::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C8973A' fill-opacity='0.07'%3E%3Cpath d='M30 0L60 30L30 60L0 30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+    .hero-noticias h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--crema); font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 900; position: relative; z-index: 1;
+    }
+    .hero-noticias h1 span { color: var(--ocre); }
+    .hero-noticias p { color: rgba(245,236,215,0.7); position: relative; z-index: 1; margin-top: 0.5rem; font-size: 1rem; }
+
+    /* FILTROS */
+    .filtros { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0; }
+    .filtro-btn {
+      padding: 0.4rem 1.2rem; border-radius: 2px;
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      border: 1.5px solid var(--terracota); color: var(--terracota);
+      background: transparent; transition: all 0.25s;
+    }
+    .filtro-btn:hover, .filtro-btn.active {
+      background: var(--terracota); color: var(--crema);
+    }
+
+    /* NOTICIA DESTACADA */
+    .noticia-destacada {
+      background: var(--oscuro); border-radius: 4px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 340px;
+      border: 1px solid rgba(212,162,90,0.3);
+    }
+    @media (max-width: 768px) { .noticia-destacada { grid-template-columns: 1fr; } }
+    .noticia-destacada-img {
+      background: linear-gradient(135deg, var(--verde) 0%, #1A3A08 100%);
+      position: relative; display: flex; align-items: center; justify-content: center;
+      min-height: 220px;
+    }
+    .noticia-destacada-img .badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--ocre); color: var(--oscuro);
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.8rem;
+    }
+    .img-placeholder {
+      width: 120px; height: 120px; opacity: 0.2;
+    }
+    .noticia-destacada-body { padding: 2.5rem; display: flex; flex-direction: column; justify-content: center; }
+    .noticia-destacada-body .meta {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.12em; color: var(--ocre); text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .noticia-destacada-body h2 {
+      font-family: 'Playfair Display', serif;
+      color: var(--crema); font-size: 1.6rem; font-weight: 700; line-height: 1.25; margin-bottom: 1rem;
+    }
+    .noticia-destacada-body p { color: rgba(245,236,215,0.7); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+    .btn-leer {
+      display: inline-block; padding: 0.6rem 1.4rem;
+      background: var(--terracota); color: var(--crema);
+      font-family: 'DM Mono', monospace; font-size: 0.7rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.25s; align-self: flex-start;
+    }
+    .btn-leer:hover { background: var(--ocre); color: var(--oscuro); }
+
+    /* GRID NOTICIAS */
+    .noticias-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .noticia-card {
+      background: white; border-radius: 4px; overflow: hidden;
+      border: 1px solid rgba(160,82,45,0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex; flex-direction: column;
+    }
+    .noticia-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(160,82,45,0.18); }
+    .noticia-card-img {
+      height: 160px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .noticia-card-img .category-tag {
+      position: absolute; bottom: 0; left: 0;
+      background: var(--terracota); color: var(--crema);
+      font-family: 'DM Mono', monospace; font-size: 0.6rem;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 0.25rem 0.7rem;
+    }
+    .noticia-card-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; min-height: 180px; }
+    .noticia-card-body .fecha {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      color: var(--ocre); letter-spacing: 0.1em; margin-bottom: 0.5rem;
+    }
+    .noticia-card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--oscuro);
+      line-height: 1.3; margin-bottom: 0.6rem;
+    }
+    .noticia-card-body p { font-size: 0.82rem; color: #555; line-height: 1.6; flex: 1; margin-bottom: 1rem; }
+    .noticia-card-body a {
+      font-family: 'DM Mono', monospace; font-size: 0.65rem;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracota);
+      text-decoration: none; border-bottom: 1px solid var(--terracota);
+      padding-bottom: 2px; align-self: flex-start;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .noticia-card-body a:hover { color: var(--ocre); border-color: var(--ocre); }
+
+    /* EVENTOS */
+    .evento-item {
+      display: flex; gap: 1.5rem; padding: 1.5rem;
+      background: white; border-left: 4px solid var(--ocre);
+      border-radius: 0 4px 4px 0; margin-bottom: 1rem;
+      transition: box-shadow 0.25s;
+    }
+    .evento-item:hover { box-shadow: 0 6px 20px rgba(160,82,45,0.15); }
+    .evento-fecha {
+      text-align: center; min-width: 56px;
+      background: var(--oscuro); color: var(--crema); padding: 0.5rem;
+      border-radius: 2px; align-self: flex-start;
+    }
+    .evento-fecha .dia { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; line-height: 1; }
+    .evento-fecha .mes { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ocre); }
+    .evento-info h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .evento-info p { font-size: 0.82rem; color: #666; line-height: 1.5; }
+    .evento-info .lugar { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--terracota); margin-top: 0.4rem; letter-spacing: 0.05em; }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900;
+      color: var(--oscuro); margin-bottom: 0.5rem;
+    }
+    .section-title span { color: var(--terracota); }
+    .section-divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--terracota), var(--ocre));
+      margin-bottom: 2rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--oscuro); color: var(--crema);
+      padding: 3rem 2rem 1.5rem; margin-top: 5rem;
+      border-top: 2px solid var(--ocre);
+    }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem; }
+    .footer-title { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ocre); margin-bottom: 1rem; }
+    .footer-link { display: block; color: rgba(245,236,215,0.7); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.5rem; transition: color 0.2s; }
+    .footer-link:hover { color: var(--ocre); }
+    .footer-bottom { border-top: 1px solid rgba(212,162,90,0.2); padding-top: 1.5rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.08em; color: rgba(245,236,215,0.4); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="21" cy="21" r="20" stroke="#C8973A" stroke-width="1.5"/>
+      <circle cx="21" cy="21" r="14" stroke="#C8973A" stroke-width="0.8" stroke-dasharray="3 2"/>
+      <line x1="21" y1="1" x2="21" y2="41" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="1" y1="21" x2="41" y2="21" stroke="#C8973A" stroke-width="0.8"/>
+      <line x1="5.5" y1="5.5" x2="36.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <line x1="36.5" y1="5.5" x2="5.5" y2="36.5" stroke="#C8973A" stroke-width="0.6" stroke-dasharray="2 2"/>
+      <circle cx="21" cy="21" r="4" fill="#A0522D"/>
+      <circle cx="21" cy="7" r="2" fill="#C8973A"/>
+      <circle cx="21" cy="35" r="2" fill="#C8973A"/>
+      <circle cx="7" cy="21" r="2" fill="#C8973A"/>
+      <circle cx="35" cy="21" r="2" fill="#C8973A"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Municipalidad</div>
+      <div class="nav-logo-sub">de Cholchol</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="servicios.html">Servicios</a></li>
+    <li><a href="noticias.html" class="active">Noticias</a></li>
+    <li><a href="autoridades.html">Autoridades</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Inicio</a>
+  <a href="servicios.html">Servicios</a>
+  <a href="noticias.html" class="active">Noticias</a>
+  <a href="autoridades.html">Autoridades</a>
+  <a href="contacto.html">Contacto</a>
+</div>
+
+<!-- HERO -->
+<section class="hero-noticias">
+  <div style="max-width:1200px; margin:0 auto;">
+    <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--ocre);margin-bottom:0.75rem;position:relative;z-index:1;">Municipalidad de Cholchol</p>
+    <h1>Noticias <span>&amp; Eventos</span></h1>
+    <p>Informate sobre lo que ocurre en nuestra comunidad.</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main style="max-width:1200px; margin:0 auto; padding:3rem 1.5rem;">
+
+  <!-- FILTROS -->
+  <div class="filtros">
+    <button class="filtro-btn active">Todos</button>
+    <button class="filtro-btn">Municipio</button>
+    <button class="filtro-btn">Cultura</button>
+    <button class="filtro-btn">Obras</button>
+    <button class="filtro-btn">Salud</button>
+    <button class="filtro-btn">Educacion</button>
+    <button class="filtro-btn">Eventos</button>
+  </div>
+
+  <!-- NOTICIA DESTACADA -->
+  <div data-aos="fade-up" style="margin-bottom:3rem;">
+    <div class="noticia-destacada">
+      <div class="noticia-destacada-img">
+        <div class="badge">Destacado</div>
+        <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688" alt="Plan de Desarrollo Urbano" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+      </div>
+      <div class="noticia-destacada-body">
+        <div class="meta">Mayo 2026 &nbsp;|&nbsp; Municipio</div>
+        <h2>Plan de Desarrollo Urbano 2026-2030 para Cholchol</h2>
+        <p>El municipio presento el nuevo plan de desarrollo que contempla mejoras en infraestructura vial, areas verdes y servicios publicos para toda la comuna, con especial enfasis en las comunidades rurales mapuche.</p>
+        <a href="#" class="btn-leer">Leer mas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRID DE NOTICIAS -->
+  <div style="margin-bottom:3.5rem;">
+    <h2 class="section-title">Ultimas <span>Noticias</span></h2>
+    <div class="section-divider"></div>
+    <div class="noticias-grid">
+      <!-- Card 1 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac" alt="Festival Cultural" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Cultura</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">12 Mayo 2026</div>
+          <h3>Festival de Arte Mapuche en el Centro Cultural</h3>
+          <p>Se realizara la quinta edicion del festival que celebra la artesania, musica y danza de las comunidades indigenas de la region de La Araucania.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846" alt="Obras" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Obras</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">08 Mayo 2026</div>
+          <h3>Inicio de Obras en Camino Comunal Sector Trovolhue</h3>
+          <p>El municipio da inicio a los trabajos de pavimentacion y mejoramiento de 4.2 km de camino que beneficiara a mas de 600 familias rurales.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72" alt="Salud" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Salud</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">05 Mayo 2026</div>
+          <h3>Jornada de Vacunacion Gratuita para Adultos Mayores</h3>
+          <p>La CESFAM de Cholchol organiza una amplia jornada de vacunacion con refuerzo de influenza y neumococo para mayores de 65 anos.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="0">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4" alt="Educacion" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Educacion</div>
+        </div>
+            <circle cx="30" cy="30" r="4" fill="#A0522D"/>
+          </svg>
+          <div class="category-tag">Educacion</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">03 Mayo 2026</div>
+          <h3>Becas Municipales para Jovenes de la Comuna 2026</h3>
+          <p>El Departamento de Educacion Municipal abre el proceso de postulacion a becas de educacion superior para estudiantes con merito y vulnerabilidad.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64" alt="Municipio" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Municipio</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">28 Abr 2026</div>
+          <h3>Concejo Municipal Aprueba Presupuesto Extraordinario</h3>
+          <p>El concejo sesiono y aprobo un presupuesto adicional destinado a iniciativas de fomento productivo y recuperacion del espacio publico.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="noticia-card" data-aos="fade-up" data-aos-delay="160">
+        <div class="noticia-card-img">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e" alt="Medio Ambiente" style="width:100%; height:100%; object-fit:cover;">
+          <div class="category-tag">Medio Ambiente</div>
+        </div>
+        <div class="noticia-card-body">
+          <div class="fecha">25 Abr 2026</div>
+          <h3>Programa de Reforestacion en Riberas del Rio Cholchol</h3>
+          <p>Mas de 2.000 plantas nativas seran plantadas en las riberas del rio como parte del plan comunal de recuperacion ambiental y biodiversidad local.</p>
+          <a href="#">Leer mas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTOS -->
+  <div data-aos="fade-up">
+    <h2 class="section-title">Proximos <span>Eventos</span></h2>
+    <div class="section-divider"></div>
+    <div>
+      <div class="evento-item">
+        <div class="evento-fecha"><div class="dia">15</div><div class="mes">Mayo</div></div>
+        <div class="evento-info">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac" alt="Feria Costumbrista" style="width:100%; height:120px; object-fit:cover; border-radius:8px; margin-bottom:1rem;">
+          <h4>Feria Costumbrista Mapuche</h4>
+          <p>Exhibicion y venta de artesania, gastronomia tipica y presentaciones culturales de comunidades de la region.</p>
+          <div class="lugar">Plaza de Armas de Cholchol &nbsp;|&nbsp; 10:00 - 19:00 hrs</div>
+        </div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-fecha"><div class="dia">22</div><div class="mes">Mayo</div></div>
+        <div class="evento-info">
+          <h4>Sesion Publica del Concejo Municipal</h4>
+          <p>Sesion abierta a la comunidad donde se trataran temas de interes comunal y presupuesto participativo.</p>
+          <div class="lugar">Sala de Sesiones, Edificio Municipal &nbsp;|&nbsp; 09:00 hrs</div>
+        </div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-fecha"><div class="dia">30</div><div class="mes">Mayo</div></div>
+        <div class="evento-info">
+          <h4>Dia del Patrimonio Cultural Local</h4>
+          <p>Jornada de acceso libre a museos, sitios historicos y recorridos guiados por el centro historico de Cholchol.</p>
+          <div class="lugar">Diversos puntos de la comuna &nbsp;|&nbsp; Todo el dia</div>
+        </div>
+      </div>
+      <div class="evento-item">
+        <div class="evento-fecha"><div class="dia">05</div><div class="mes">Jun</div></div>
+        <div class="evento-info">
+          <h4>Dia Mundial del Medio Ambiente - Cholchol Verde</h4>
+          <p>Actividades de limpieza de rios, talleres de compostaje y plantacion masiva de especies nativas con participacion comunitaria.</p>
+          <div class="lugar">Parque Municipal &nbsp;|&nbsp; 09:00 - 14:00 hrs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-title">Municipalidad de Cholchol</div>
+        <p style="font-size:0.82rem;color:rgba(245,236,215,0.6);line-height:1.6;">Trabajando por el bienestar y desarrollo de nuestra comunidad en la Region de La Araucania.</p>
+      </div>
+      <div>
+        <div class="footer-title">Paginas</div>
+        <a href="index.html" class="footer-link">Inicio</a>
+        <a href="servicios.html" class="footer-link">Servicios</a>
+        <a href="noticias.html" class="footer-link">Noticias</a>
+        <a href="autoridades.html" class="footer-link">Autoridades</a>
+        <a href="contacto.html" class="footer-link">Contacto</a>
+      </div>
+      <div>
+        <div class="footer-title">Contacto</div>
+        <p style="font-size:0.82rem;color:rgba(245,236,215,0.6);line-height:2;">Pedro de Valdivia 285<br/>Cholchol, Araucania<br/>+56 45 2 000000<br/>muni@cholchol.cl</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>2026 Municipalidad de Cholchol. Todos los derechos reservados.</p>
+      <p>Desarrollado con orgullo en La Araucania</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 60 });
+
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+
+  document.querySelectorAll('.filtro-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
